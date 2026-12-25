@@ -42,8 +42,8 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Fariz Portfolio",
-  description: "Animated personal portfolio built with Next.js and Tailwind CSS.",
+  title: "Amirul Fariz Bin Zahari | Software Developer",
+  description: "Explore Amirul Fariz’s projects in software development, computer vision and data analysis, his education at UiTM, and his internship experience.",
 };
 
 export default function RootLayout({

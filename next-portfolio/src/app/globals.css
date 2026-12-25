@@ -649,6 +649,176 @@
   font-family: var(--font-press-start), monospace;
 }
 
+.arcade-menu-card {
+  container: arcade-card / inline-size;
+}
+
+/* The card face covers the rotating gradient except for the 3px frame. */
+:is(.arcade-menu-card, .project-card)::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    transparent 0deg 70deg,
+    currentColor 145deg 164deg,
+    white 177deg 180deg
+  );
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.arcade-menu-card:is(:hover, :focus-visible)::before,
+.project-card:is(:hover, :focus-within)::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.arcade-menu-card, .project-card)::before {
+    animation: arcade-border-spin 2.6s linear infinite paused;
+  }
+
+  .arcade-menu-card:is(:hover, :focus-visible)::before,
+  .project-card:is(:hover, :focus-within)::before {
+    animation-play-state: running;
+  }
+}
+
+@keyframes arcade-border-spin {
+  to { transform: rotate(1turn); }
+}
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+  container: project / inline-size;
+  min-width: 0;
+  overflow: clip;
+  padding: 3px;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 32%, #101526);
+  transition: box-shadow 200ms;
+}
+
+/* Cover the corners of a rectangular frame at every angle. */
+.project-card::before {
+  inset: -70% -20%;
+}
+
+.project-card:is(:hover, :focus-within) {
+  box-shadow: 0 0 12px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.project-preview {
+  position: relative;
+  overflow: hidden;
+  height: clamp(5.5rem, 32.5dvh - 8.5rem, 10.5rem);
+  background-color: #080e19;
+}
+
+.project-preview-large {
+  height: min(26dvh, 12rem);
+  border-radius: 5px;
+}
+
+.project-preview-large:has(img) {
+  height: min(45dvh, 22rem);
+}
+
+.project-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 110%, color-mix(in srgb, currentColor 23%, transparent), transparent 74%),
+    linear-gradient(#ffffff09 1px, transparent 1px) center / 16px 16px,
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px) center / 16px 16px,
+    color-mix(in srgb, currentColor 7%, #060c18);
+}
+
+.project-placeholder svg {
+  position: absolute;
+  height: 55%;
+  width: auto;
+  filter: drop-shadow(0 4px #030712) drop-shadow(0 0 12px color-mix(in srgb, currentColor 40%, transparent));
+}
+
+.project-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 3px, #0002 3px 4px);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.project-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+/* The details button covers the card, beneath any external links. */
+.project-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.project-links {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+@container project (max-width: 330px) {
+  .project-links { position: static; }
+  .project-open { flex: 1 0 auto; }
+  .project-actions > :first-child { flex-basis: 100%; }
+  .project-placeholder svg { height: 50%; top: 36%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card .project-preview > * {
+    transition: transform 300ms ease-out;
+  }
+
+  .project-card:is(:hover, :focus-within) .project-preview > * {
+    transform: scale(1.08);
+  }
+}
+
+@container arcade-card (max-width: 159px) {
+  .arcade-card-face { padding: 4cqi 2cqi; }
+  .arcade-card-title {
+    margin: 0;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .arcade-card-description { display: none; }
+  .arcade-card-progress { margin: 0 5cqi; }
+}
+
+@container arcade-card (max-width: 100px) {
+  .arcade-card-capsule { display: none; }
+}
+
 /* Retro Webkit Scrollbar */
 .retro-scrollbar::-webkit-scrollbar {
   width: 16px;

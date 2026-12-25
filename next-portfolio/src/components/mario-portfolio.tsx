@@ -4,12 +4,13 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Volume2, VolumeX, ArrowLeft, ArrowRight,
-  ArrowUp, ArrowDown, ExternalLink,
+  ArrowUp, ArrowDown,
   Home, User, Code, Folder, Mail,
   Gamepad2, Settings, ChevronRight,
   LineChart
 } from "lucide-react";
-import jackolImage from "@/assets/project_images/jackol.jpg";
+import { profile } from "@/content/resume";
+import { ResumeSection } from "./resume-sections";
 
 // ==========================================
 // 1. SOUND SYNTHESIZER (WEB AUDIO API)
@@ -479,68 +480,6 @@ function drawPixelSprite(
 }
 
 // ==========================================
-// 3. DATA CONFIGURATION
-// ==========================================
-const PROFILE_DATA = {
-  name: "Amirul Fariz",
-  nickname: "Jackal",
-  title: "Computer Science Student & Frontend Developer",
-  bio: "A passionate student developer studying at Universiti Teknologi MARA (UiTM), focused on building interactive, highly animated, and user-centric web applications. Specializes in custom UI frameworks, pixel precision, and micro-interactions.",
-  location: "Malaysia",
-  email: "amirulfariz901@gmail.com",
-  phone: "017-556-4825",
-  github: "https://github.com/ProfFariz",
-  favoriteFood: "Nasi Impit with Kuah Kacang 🍢"
-};
-
-const EDUCATION_DATA = {
-  school: "Universiti Teknologi MARA (UiTM)",
-  status: "Active Student",
-  focus: "Computer Science / Software Engineering focus",
-  description: "Studying core algorithms, system design, software development lifecycles, and interface systems. Actively prototyping dynamic web designs during academic career."
-};
-
-const SKILLS_DATA = [
-  { name: "Frontend Craft", desc: "React, Next.js, TypeScript, Tailwind", rating: 90, item: "Super Mushroom 🍄" },
-  { name: "Interface Systems", desc: "Layout hierarchy, micro-animations, typography", rating: 82, item: "Fire Flower 🔥" },
-  { name: "Workflow Rhythm", desc: "Git iteration, shell debugging, prototyping", rating: 85, item: "Super Star ⭐" },
-  { name: "Growth Track", desc: "API integration, database bindings, server code", rating: 60, item: "1-Up Mushroom 🟢" }
-];
-
-const EXPERIENCE_DATA = [
-  { role: "Student Developer", company: "UiTM", period: "Present", desc: "Building core software development principles while designing custom web tools, UI kits, and experimental websites." },
-  { role: "UI/UX & Layout Experimentation", company: "Personal Sandbox", period: "2024 - 2025", desc: "Analyzing conversion paths, CTA layouts, and responsive CSS boundaries. Porting complex mockups into React codebases." },
-  { role: "Next Step", company: "Industry Internship", period: "Upcoming", desc: "Open to joining fast-paced software teams to work on real-world web applications and collaborative products." }
-];
-
-const PROJECTS_DATA = [
-  {
-    id: "mathivity",
-    title: "Mathivity TD",
-    desc: "An educational 2D mathematical tower defense game built in Godot 4. Students tackle percentage, fraction, and ratio questions in active gameplay to reduce mathematical anxiety.",
-    stack: ["Godot 4", "GDScript", "WebGL", "Windows Export"],
-    href: "https://amirulgodot.itch.io/mathivity",
-    badge: "Final Year Project"
-  },
-  {
-    id: "motogp",
-    title: "MotoGP FanBot",
-    desc: "A responsive landing page built to test and practice layout conversion flow, CTA pacing, and clean structure.",
-    stack: ["HTML", "CSS", "UI Design"],
-    href: "https://github.com/ProfFariz/Portfolio",
-    badge: "Landing Page"
-  },
-  {
-    id: "dashboard",
-    title: "UiTM Departments Portal",
-    desc: "An experimental admin department dashboard mockup built for validating layouts, widgets, and charts.",
-    stack: ["JavaScript", "HTML/CSS", "Charts"],
-    href: "https://github.com/ProfFariz/Portfolio",
-    badge: "Mockup App"
-  }
-];
-
-// ==========================================
 // 3.5. CUSTOM ANIMATED SVG HUD ICONS
 // ==========================================
 function AnimatedProfileIcon({ isHovered, hexColor }: { isHovered: boolean; hexColor?: string }) {
@@ -703,20 +642,22 @@ function MenuCard({
   const filledSegments = segmentMap[key] || 2;
 
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative flex flex-col aspect-square cursor-pointer transition-all duration-300 border-[6px] border-[#16171d] rounded-xl overflow-hidden font-retro"
+      className="arcade-menu-card relative isolate flex min-w-0 flex-col aspect-square cursor-pointer transition-shadow duration-300 border-[3px] border-[#16171d] bg-[#16171d] p-[3px] rounded-xl overflow-hidden font-retro"
       style={{
+        color: hexColor,
         boxShadow: isHovered || isActive
           ? `0 0 24px ${hexColor}80`
           : `0 0 8px rgba(0,0,0,0.5)`,
       }}
     >
       {/* Inner Glowing and Grid Panel */}
-      <div 
-        className="flex-1 flex flex-col justify-between p-3 bg-[#08090d] border"
+      <span
+        className="arcade-card-face flex-1 flex min-h-0 flex-col justify-between overflow-hidden rounded-[6px] p-3 bg-[#08090d] border"
         style={{
           borderColor: isHovered || isActive ? hexColor : `${hexColor}40`,
           boxShadow: isHovered || isActive
@@ -730,12 +671,12 @@ function MenuCard({
         }}
       >
         {/* Top Capsule Status Bar */}
-        <div 
-          className="w-[85%] mx-auto h-[10px] border flex items-center justify-between rounded-full overflow-hidden p-[1.5px] mb-2"
+        <span
+          className="arcade-card-capsule w-[85%] mx-auto h-[10px] border flex items-center justify-between rounded-full overflow-hidden p-[1.5px] mb-2"
           style={{ borderColor: `${hexColor}40` }}
         >
           {Array.from({ length: 5 }).map((_, idx) => (
-            <div 
+            <span
               key={idx}
               className="h-full flex-1 border-r last:border-r-0"
               style={{ 
@@ -744,33 +685,33 @@ function MenuCard({
               }}
             />
           ))}
-        </div>
+        </span>
 
         {/* Icon Box */}
-        <div className="flex-1 flex flex-col items-center justify-center text-center py-1">
-          <div className="mb-2 flex items-center justify-center scale-90 sm:scale-100">
+        <span className="flex-1 flex flex-col items-center justify-center text-center py-1">
+          <span className="mb-2 flex items-center justify-center scale-90 sm:scale-100">
             {renderIcon(isHovered, hexColor)}
-          </div>
+          </span>
 
           {/* Heading */}
-          <div 
-            className="text-xs sm:text-[13px] font-retro font-bold uppercase tracking-wider mb-1"
+          <span
+            className="arcade-card-title text-[min(8.5cqi,13px)] font-retro font-bold uppercase tracking-wider mb-1"
             style={{ 
               color: "white", 
               textShadow: `0 0 8px ${hexColor}70` 
             }}
           >
             {headerText}
-          </div>
+          </span>
 
           {/* Description */}
-          <div className="text-[8px] sm:text-[9px] text-slate-400 font-retro tracking-normal leading-normal text-center max-w-[90%]">
+          <span className="arcade-card-description text-[8px] sm:text-[9px] text-slate-400 font-retro tracking-normal leading-normal text-center max-w-[90%]">
             {desc}
-          </div>
-        </div>
+          </span>
+        </span>
 
         {/* 8-Segmented Status Progress Blocks with sweep animation */}
-        <div className="mt-2 flex justify-between gap-[3px] items-center px-0.5">
+        <span className="arcade-card-progress mt-2 flex justify-between gap-[3px] items-center px-0.5">
           {Array.from({ length: 8 }).map((_, idx) => {
             const isFilled = idx < filledSegments;
             const isScanning = idx === scanIdx;
@@ -801,7 +742,7 @@ function MenuCard({
             }
 
             return (
-              <div
+              <span
                 key={idx}
                 className="h-[6px] flex-1 rounded-[1px] transition-all duration-100"
                 style={{
@@ -812,9 +753,9 @@ function MenuCard({
               />
             );
           })}
-        </div>
-      </div>
-    </div>
+        </span>
+      </span>
+    </button>
   );
 }
 
@@ -899,20 +840,6 @@ export function MarioPortfolio() {
   const [loadingText, setLoadingText] = useState("WORLD 1-1");
   const [bgmMuted, setBgmMuted] = useState(true);
   const [sfxMuted] = useState(false);
-
-  // Form states for Contact peach letter
-  const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [copiedField, setCopiedField] = useState<string | null>(null);
-
-  const copyToClipboard = (text: string, fieldName: string) => {
-    if (typeof navigator !== "undefined") {
-      navigator.clipboard.writeText(text);
-      synth.playCoin();
-      setCopiedField(fieldName);
-      setTimeout(() => setCopiedField(null), 2000);
-    }
-  };
 
   // Virtual Gameboy keys active states
   const [keys, setKeys] = useState({ left: false, right: false, up: false, down: false });
@@ -1001,13 +928,6 @@ export function MarioPortfolio() {
   const closeSection = useCallback(() => {
     navigateToSection(null);
   }, [navigateToSection]);
-
-  const handleContactSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    synth.playStageClear();
-    setFormSubmitted(true);
-    setContactForm({ name: "", email: "", message: "" });
-  };
 
   const handleResetGame = () => {
     synth.playPowerUp();
@@ -1761,7 +1681,7 @@ export function MarioPortfolio() {
           SUPER FARIZ<br />PORTFOLIO
         </h1>
         <p className="text-[10px] md:text-xs text-sky-400 tracking-wide leading-loose mb-8">
-          WORLD 1-1: COMPUTER SCIENCE TRAJECTORY
+          COMPUTER SCIENCE GRADUATE
         </p>
 
         <button
@@ -1772,7 +1692,7 @@ export function MarioPortfolio() {
         </button>
 
         <div className="mt-8 text-[9px] text-slate-400 flex flex-col gap-2">
-          <span>© 2026 AMIRUL FARIZ (JACKAL)</span>
+          <span className="uppercase">© 2026 {profile.name}</span>
           <span>BUILT WITH REACT / NEXT.JS / TAILWIND</span>
         </div>
       </div>
@@ -1811,12 +1731,12 @@ export function MarioPortfolio() {
 
   const getSectionTitle = (section: string) => {
     switch (section) {
-      case "profile": return "PROFILE: AMIRUL FARIZ";
+      case "profile": return "About Me";
       case "education": return "WORLD 1-2: EDUCATION";
-      case "experience": return "WORLD 1-3: EXPERIENCE";
-      case "projects": return "WORLD 1-4: PROJECTS CASTLE";
+      case "experience": return "Experience & Leadership";
+      case "projects": return "World 1-4 · Projects";
       case "skills": return "POWER-UPS: SKILLS";
-      case "contact": return "PEACH LETTER: CONTACT";
+      case "contact": return "Contact";
       case "playground": return "WORLD 2-1: PLAYGROUND";
       default: return "";
     }
@@ -1825,410 +1745,12 @@ export function MarioPortfolio() {
   const getSectionContent = (section: string) => {
     switch (section) {
       case "profile":
-        return (
-          <div className="space-y-6">
-            {/* Main Profile Info Header Card */}
-            <motion.div 
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 120, damping: 12 }}
-              className="flex items-center gap-6 flex-col sm:flex-row bg-[#080d16] border-4 border-black p-5 rounded-none shadow-[4px_4px_0px_#000] outline outline-2 outline-sky-500 relative overflow-hidden text-white w-full"
-            >
-              {/* Circular Avatar with red dashed border */}
-              <div className="rounded-full border-4 border-dashed border-red-500 p-1 bg-red-950/40 w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center relative select-none">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
-                  src={jackolImage.src} 
-                  alt="Amirul Fariz (Jackal)" 
-                  className="w-full h-full object-cover rounded-full" 
-                  style={{ imageRendering: "pixelated" }}
-                />
-              </div>
-              <div className="text-center sm:text-left space-y-2.5 z-10 flex-1">
-                <div className="text-base sm:text-lg font-black text-yellow-400 font-retro uppercase tracking-wider text-shadow">
-                  {PROFILE_DATA.name} ({PROFILE_DATA.nickname})
-                </div>
-                <div className="text-[10px] sm:text-xs text-sky-400 uppercase tracking-widest font-black font-retro">
-                  {PROFILE_DATA.title}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Bio Box with custom retro scrollbar and high contrast */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.15 }}
-              className="bg-[#05070a] border-4 border-black p-5 rounded-none font-retro leading-relaxed text-slate-200 text-xs sm:text-sm uppercase max-h-[180px] overflow-y-auto pr-2.5 retro-scrollbar shadow-[4px_4px_0px_#000]"
-            >
-              {PROFILE_DATA.bio}
-            </motion.div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/* Email Card (Interactive Copy) */}
-              <motion.div
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => copyToClipboard(PROFILE_DATA.email, "email")}
-                className="cursor-pointer bg-slate-950 p-4 border-4 border-black rounded-none shadow-[4px_4px_0px_#000] relative group transition-all"
-              >
-                <span className="text-red-400 font-bold text-[10px] tracking-wider uppercase font-retro">EMAIL (CLICK TO COPY)</span>
-                <div className="text-[11px] text-slate-200 mt-1.5 truncate group-hover:text-red-400 transition-colors font-retro uppercase">{PROFILE_DATA.email}</div>
-                {copiedField === "email" && (
-                  <motion.span 
-                    initial={{ opacity: 0, y: 10, scale: 0.8 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="absolute -top-3 right-4 px-2.5 py-1 bg-yellow-400 text-black text-[8px] font-black border-2 border-black rounded-none font-retro"
-                  >
-                    COPIED! 🪙
-                  </motion.span>
-                )}
-              </motion.div>
-
-              {/* Phone Card (Interactive Copy) */}
-              <motion.div
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => copyToClipboard(PROFILE_DATA.phone, "phone")}
-                className="cursor-pointer bg-slate-950 p-4 border-4 border-black rounded-none shadow-[4px_4px_0px_#000] relative group transition-all"
-              >
-                <span className="text-blue-400 font-bold text-[10px] tracking-wider uppercase font-retro">PHONE (CLICK TO COPY)</span>
-                <div className="text-[11px] text-slate-200 mt-1.5 group-hover:text-blue-400 transition-colors font-retro uppercase">{PROFILE_DATA.phone}</div>
-                {copiedField === "phone" && (
-                  <motion.span 
-                    initial={{ opacity: 0, y: 10, scale: 0.8 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="absolute -top-3 right-4 px-2.5 py-1 bg-yellow-400 text-black text-[8px] font-black border-2 border-black rounded-none font-retro"
-                  >
-                    COPIED! 🪙
-                  </motion.span>
-                )}
-              </motion.div>
-
-              {/* Location Card */}
-              <motion.div
-                whileHover={{ scale: 1.03, y: -2 }}
-                className="bg-slate-950 p-4 border-4 border-black rounded-none shadow-[4px_4px_0px_#000]"
-              >
-                <span className="text-yellow-400 font-bold text-[10px] tracking-wider uppercase font-retro">LOCATION</span>
-                <div className="text-[11px] text-slate-200 mt-1.5 flex items-center gap-1.5 font-retro uppercase">
-                  <span>{PROFILE_DATA.location}</span> 
-                  <motion.span animate={{ rotate: [0, 15, -15, 0] }} transition={{ repeat: Infinity, duration: 2.5 }}>🇲🇾</motion.span>
-                </div>
-              </motion.div>
-
-              {/* GitHub Card */}
-              <motion.a
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                href={PROFILE_DATA.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-slate-950 p-4 border-4 border-black rounded-none shadow-[4px_4px_0px_#000] block group transition-all"
-              >
-                <span className="text-green-400 font-bold text-[10px] tracking-wider uppercase flex justify-between items-center font-retro">
-                  <span>GITHUB CASTLE</span>
-                  <ExternalLink className="size-3.5 text-green-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </span>
-                <div className="text-[11px] text-slate-200 mt-1.5 group-hover:text-green-400 transition-colors font-retro uppercase">github.com/ProfFariz</div>
-              </motion.a>
-            </div>
-
-            {/* Favorite Food Item Block */}
-            <motion.div 
-              whileHover={{ scale: 1.02 }}
-              className="bg-yellow-950/60 p-4 border-4 border-black rounded-none text-xs text-yellow-400 uppercase tracking-widest text-center shadow-[4px_4px_0px_rgba(234,179,8,0.25)] font-retro"
-            >
-              ⚡ Favorite Food Power-Up: <span className="text-white font-bold">{PROFILE_DATA.favoriteFood}</span>
-            </motion.div>
-          </div>
-        );
-
       case "education":
-        return (
-          <div className="space-y-6">
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-blue-950/40 border-4 border-blue-500 p-5 rounded-none shadow-[4px_4px_0px_#000] space-y-3.5 relative overflow-hidden"
-            >
-              <div className="absolute top-2 right-4 text-3xl opacity-20 pointer-events-none select-none">🎓</div>
-              <div className="text-yellow-400 font-black text-sm sm:text-base uppercase tracking-wider font-retro">{EDUCATION_DATA.school}</div>
-              <div className="flex gap-2 flex-wrap">
-                <span className="text-[9px] px-2.5 py-1 bg-emerald-500 text-white font-black border-2 border-black rounded-none uppercase tracking-wider font-retro">
-                  STATUS: {EDUCATION_DATA.status}
-                </span>
-                <span className="text-[9px] px-2.5 py-1 bg-sky-500 text-white font-black border-2 border-black rounded-none uppercase tracking-wider font-retro">
-                  {EDUCATION_DATA.focus}
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.p 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.15 }}
-              className="bg-slate-950 border-4 border-black p-5 rounded-none leading-relaxed text-slate-200 text-xs sm:text-sm tracking-wide uppercase font-retro shadow-[4px_4px_0px_#000]"
-            >
-              {EDUCATION_DATA.description}
-            </motion.p>
-
-            {/* Interactive Subjects/Badges block */}
-            <div className="space-y-3">
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest font-black font-retro">CLICK COURSES TO BOUNCE:</div>
-              <div className="flex flex-wrap gap-2.5">
-                {["Data Structures", "Algorithms", "Web Architecture", "UI Design", "Software Life Cycle", "Database Systems"].map((subj, idx) => (
-                   <motion.button
-                     key={idx}
-                     whileHover={{ scale: 1.08, y: -2 }}
-                     whileTap={{ scale: 0.95 }}
-                     onClick={() => synth.playJump()}
-                     className="px-3.5 py-2 bg-slate-950 border-2 border-slate-700 hover:border-sky-400 text-sky-400 text-[10px] uppercase font-black rounded-none transition-colors shadow-[2px_2px_0px_#000] font-retro cursor-pointer"
-                   >
-                     📘 {subj}
-                   </motion.button>
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-
       case "experience":
-        return (
-          <div className="space-y-6 relative pl-6 sm:pl-8 py-2">
-            {/* Vertical level track line */}
-            <div className="absolute left-[13px] sm:left-[17px] top-4 bottom-4 w-1.5 bg-slate-800 border-l border-r border-slate-600 rounded-none" />
-
-            {EXPERIENCE_DATA.map((exp, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: idx * 0.15, type: "spring", stiffness: 100 }}
-                whileHover={{ scale: 1.02 }}
-                className="relative bg-slate-950 border-4 border-black p-5 rounded-none shadow-[4px_4px_0px_#000] flex flex-col md:flex-row gap-4"
-              >
-                {/* Timeline Dot Node */}
-                <motion.div 
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ repeat: Infinity, duration: 3, delay: idx * 0.5 }}
-                  className="absolute -left-[27px] sm:-left-[35px] top-6 w-5 h-5 bg-emerald-500 border-4 border-black flex items-center justify-center text-[7px] rounded-none font-retro"
-                >
-                  ⭐
-                </motion.div>
-
-                <div className="md:w-36 text-yellow-400 shrink-0 uppercase tracking-wider space-y-1.5 font-retro">
-                  <div className="text-[11px] font-black">{exp.period}</div>
-                  <div className="text-[9px] text-sky-400 font-bold bg-sky-950/40 px-2.5 py-1 border border-sky-800/40 rounded-none inline-block md:block text-center">{exp.company}</div>
-                </div>
-                <div className="flex-1 text-slate-300 leading-relaxed uppercase tracking-wider space-y-2 font-retro">
-                  <div className="text-white font-black text-xs sm:text-sm">{exp.role}</div>
-                  <div className="text-[10px] sm:text-xs text-slate-400 font-retro leading-normal">{exp.desc}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        );
-
       case "projects":
-        return (
-          <div className="space-y-6">
-            <div className="text-[10px] text-slate-400 uppercase tracking-widest font-black mb-1 font-retro">STAGES CLEAR SELECTION:</div>
-            {PROJECTS_DATA.map((proj, idx) => (
-              <motion.div 
-                key={proj.id} 
-                initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: idx * 0.12, type: "spring" }}
-                whileHover={{ y: -6, scale: 1.02, transition: { type: "spring", stiffness: 450, damping: 8 } }}
-                className="bg-slate-950 border-4 border-black p-5 text-xs sm:text-sm rounded-none space-y-3.5 relative overflow-hidden shadow-[6px_6px_0px_#000] hover:shadow-[8px_8px_0px_#000] transition-all font-retro"
-              >
-                <div className="absolute top-3 right-3 px-3 py-1 bg-yellow-500 text-black text-[8px] font-black border-2 border-black rounded-none uppercase tracking-wider font-retro">
-                  {proj.badge}
-                </div>
-                
-                <h3 className="text-sm font-black text-yellow-400 uppercase tracking-wider font-retro flex items-center gap-2">
-                  <span className="w-5 h-5 flex items-center justify-center bg-red-500 border border-black text-white rounded-none text-[8px]">{idx+1}</span>
-                  {proj.title}
-                </h3>
-                
-                <p className="text-[10px] sm:text-xs text-slate-200 uppercase tracking-wide leading-relaxed font-retro">
-                  {proj.desc}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-800/40">
-                  {proj.stack.map((s, i) => (
-                    <motion.span 
-                      key={i} 
-                      whileHover={{ y: -2, scale: 1.05 }}
-                      onClick={() => synth.playCoin()}
-                      className="cursor-default px-2.5 py-1 bg-slate-900 border-2 border-slate-700 text-[8px] text-sky-400 font-bold uppercase tracking-wider rounded-none shadow-[1px_1px_0px_#000]"
-                    >
-                      {s}
-                    </motion.span>
-                  ))}
-                </div>
-
-                <div className="pt-2">
-                  <motion.a
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    href={proj.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => synth.playCoin()}
-                    className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-red-600 border-4 border-black text-[10px] text-white uppercase font-bold tracking-widest font-retro shadow-[3px_3px_0px_#000] hover:bg-red-500 hover:shadow-[4px_4px_0px_#000] active:translate-y-0.5 active:shadow-none transition-all rounded-none cursor-pointer"
-                  >
-                    <span>VISIT CASTLE</span>
-                    <ExternalLink className="size-3 stroke-[2.5px]" />
-                  </motion.a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        );
-
       case "skills":
-        return (
-          <div className="space-y-6">
-            <p className="text-center text-slate-400 text-[10px] uppercase font-black tracking-widest mb-2 animate-pulse font-retro">
-              ❓ HIT QUESTION BLOCKS TO SEE POWER RATING ❓
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {SKILLS_DATA.map((skill, idx) => (
-                <motion.div 
-                  key={idx} 
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: idx * 0.1, type: "spring" }}
-                  whileHover={{ 
-                    scale: 1.03, 
-                    y: -4, 
-                    boxShadow: "6px 6px 0px #000",
-                    transition: { type: "spring", stiffness: 300, damping: 10 }
-                  }}
-                  onClick={() => synth.playCoin()}
-                  className="cursor-pointer bg-slate-950 border-4 border-black p-4 rounded-none space-y-3.5 shadow-[4px_4px_0px_#000] relative overflow-hidden select-none transition-all group animate-fade-in font-retro"
-                >
-                  <div className="flex justify-between items-center gap-2 font-retro">
-                    <span className="text-[11px] font-black text-yellow-400 uppercase tracking-wider">{skill.name}</span>
-                    <span className="text-[8px] px-2 py-0.5 bg-indigo-900 border-2 border-indigo-500 text-white font-black rounded-none uppercase group-hover:animate-bounce">
-                      {skill.item.split(" ").slice(-1)[0]}
-                    </span>
-                  </div>
-                  
-                  <p className="text-[10px] text-slate-350 leading-normal uppercase font-retro">
-                    {skill.desc}
-                  </p>
-
-                  <div className="space-y-1.5 font-retro">
-                    <div className="flex justify-between text-[8px] text-slate-400 font-bold">
-                      <span>POWER LEVEL</span>
-                      <span className="text-emerald-400 group-hover:scale-110 transition-transform">{skill.rating}%</span>
-                    </div>
-                    {/* Retro health/power bar that animates from 0% to rating% */}
-                    <div className="w-full h-4 bg-slate-900 border-2 border-black p-0.5 rounded-none overflow-hidden">
-                      <motion.div 
-                        initial={{ width: 0 }}
-                        animate={{ width: `${skill.rating}%` }}
-                        transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
-                        className="h-full bg-emerald-500 rounded-none"
-                      />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        );
-
       case "contact":
-        return (
-          <div className="space-y-6">
-            {formSubmitted ? (
-              <motion.div 
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                className="bg-slate-950 border-4 border-black p-8 text-center space-y-5 font-retro uppercase rounded-none shadow-[6px_6px_0px_#000]"
-              >
-                <motion.span 
-                  animate={{ y: [0, -12, 0] }}
-                  transition={{ repeat: Infinity, duration: 2.2 }}
-                  className="text-6xl block select-none"
-                >
-                  💌
-                </motion.span>
-                <div className="text-sm text-yellow-400 font-black tracking-widest">THANK YOU!</div>
-                <p className="text-[10px] sm:text-xs text-slate-300 leading-relaxed max-w-sm mx-auto font-retro">
-                  {"Your letter has been sent to Princess Peach's Castle. Fariz will reply to you as soon as possible!"}
-                </p>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => {
-                    synth.playCoin();
-                    setFormSubmitted(false);
-                  }}
-                  className="px-5 py-2.5 bg-red-600 border-4 border-black text-white hover:bg-red-500 text-[10px] uppercase font-bold tracking-widest shadow-[3px_3px_0px_#000] active:translate-y-0.5 active:shadow-none transition-all rounded-none cursor-pointer font-retro"
-                >
-                  Send another letter
-                </motion.button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleContactSubmit} className="space-y-4 font-retro text-[10px] sm:text-xs bg-[#fdf6e2] p-5 sm:p-6 border-4 border-black text-slate-900 rounded-none shadow-[6px_6px_0px_#000] relative text-left">
-                <div className="absolute top-2 right-4 text-xs opacity-50 font-bold font-mono tracking-tighter text-slate-600 select-none">
-                  POSTAGE 1-UP
-                </div>
-                
-                <div className="space-y-1.5">
-                  <label className="block text-[10px] font-black text-slate-700 uppercase font-retro">YOUR NAME:</label>
-                  <input
-                    type="text"
-                    required
-                    value={contactForm.name}
-                    onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                    className="w-full p-3 bg-white border-2 border-black text-slate-950 font-bold rounded-none focus:ring-2 focus:ring-pink-500 focus:outline-none uppercase font-retro"
-                    placeholder="E.G. MARIO"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-[10px] font-black text-slate-700 uppercase font-retro">YOUR EMAIL:</label>
-                  <input
-                    type="email"
-                    required
-                    value={contactForm.email}
-                    onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                    className="w-full p-3 bg-white border-2 border-black text-slate-950 font-bold rounded-none focus:ring-2 focus:ring-pink-500 focus:outline-none uppercase font-retro"
-                    placeholder="E.G. MARIO@MUSHROOM.COM"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-[10px] font-black text-slate-700 uppercase font-retro">YOUR LETTER:</label>
-                  <textarea
-                    required
-                    rows={3}
-                    value={contactForm.message}
-                    onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                    className="w-full p-3 bg-white border-2 border-black text-slate-950 font-bold rounded-none focus:ring-2 focus:ring-pink-500 focus:outline-none uppercase font-retro"
-                    placeholder="ENTER COOPERATIVE WORK DETAILS..."
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 border-4 border-black text-white font-bold uppercase tracking-widest text-[10px] sm:text-xs shadow-[4px_4px_0px_#000] active:translate-y-0.5 active:shadow-none transition-all rounded-none cursor-pointer font-retro"
-                >
-                  Send Letter ✉️
-                </motion.button>
-              </form>
-            )}
-          </div>
-        );
+        return <ResumeSection section={section} onCourse={() => synth.playJump()} />;
       case "playground":
         return (
           <div className="space-y-6 max-w-4xl mx-auto w-full text-center">
@@ -2293,7 +1815,7 @@ export function MarioPortfolio() {
       <div className="w-full min-h-screen bg-transparent flex flex-col relative select-none font-retro overflow-hidden">
         
         {/* 2. Top Header HUD Panel */}
-        <div className="w-full bg-black/40 backdrop-blur-md border-b border-white/10 text-white px-6 py-3 flex justify-between items-center z-20 relative select-none">
+        <div className="w-full bg-black/40 backdrop-blur-md border-b border-white/10 text-white px-3 sm:px-6 py-3 flex justify-between items-center z-20 relative select-none">
           <div className="flex items-center gap-2 text-[9px] sm:text-[10px] tracking-wider">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-slate-400 font-bold uppercase mr-1">PLAYER</span>
@@ -2301,21 +1823,21 @@ export function MarioPortfolio() {
           </div>
 
           {/* Global Controls & Mode HUD */}
-          <div className="flex items-center gap-5 text-[9px] sm:text-[10px] tracking-widest font-retro">
+          <div className="flex items-center gap-3 sm:gap-5 text-[9px] sm:text-[10px] tracking-widest font-retro">
             {/* Mode label */}
-            <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5">
               <span className="text-slate-400 font-bold uppercase">MODE</span>
               <span className="text-white font-retro font-black uppercase">EXPLORE</span>
             </div>
             
             {/* Level label */}
-            <div className="flex items-center gap-1.5 border-l border-white/20 pl-4">
+            <div className="flex items-center gap-1.5 sm:border-l border-white/20 sm:pl-4">
               <span className="text-slate-400 font-bold uppercase">LVL</span>
               <span className="text-yellow-400 font-retro font-black">01</span>
             </div>
 
             {/* HUD controls (gamepad, mute, settings) */}
-            <div className="flex items-center gap-3.5 border-l border-white/20 pl-4">
+            <div className="flex items-center gap-3 sm:gap-3.5 border-l border-white/20 pl-2 sm:pl-4">
               {/* Gamepad Icon */}
               <Gamepad2 className="size-3.5 text-emerald-400 animate-pulse" />
 
@@ -2362,6 +1884,7 @@ export function MarioPortfolio() {
                 return (
                   <button
                     key={item.id}
+                    aria-label={item.label}
                     onClick={() => openSection(item.section as string)}
                     className={`w-full flex items-center justify-center lg:justify-start gap-3 px-2 lg:px-4 py-3 border rounded-xl font-retro text-[9px] tracking-widest transition-all duration-200 uppercase font-bold cursor-pointer ${
                       isItemActive 
@@ -2388,7 +1911,7 @@ export function MarioPortfolio() {
           </div>
 
           {/* Right Main Content Panel */}
-          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 flex justify-center items-center">
+          <div className={`flex-1 overflow-y-auto overflow-x-hidden ${activeSection ? "p-2.5" : "p-4"} md:p-8 flex justify-center items-center`}>
             <div className="max-w-7xl w-full flex flex-col lg:flex-row gap-8 items-center justify-center">
               
               {/* Left Column: 3x2 Grid (Hidden on mobile if a section is active) */}
@@ -2407,7 +1930,7 @@ export function MarioPortfolio() {
                       }
                     }
                   }}
-                  className="grid grid-cols-3 gap-4 sm:gap-6 w-full"
+                  className="grid grid-cols-2 min-[360px]:grid-cols-3 gap-4 sm:gap-6 w-full"
                 >
                   {/* Profile Card */}
                   <MenuCard
@@ -2467,7 +1990,7 @@ export function MarioPortfolio() {
 
               {/* Right Column: Adventure Time Dashboard Welcome OR Content Detail Panel */}
               <div className={`flex-1 w-full flex flex-col justify-center items-center ${
-                activeSection && activeSection !== "clear" ? "max-w-4xl" : "lg:w-[45%] xl:w-[40%]"
+                activeSection && activeSection !== "clear" ? "max-w-4xl" : "lg:flex-none lg:w-[45%] xl:w-[40%]"
               }`}>
                 <AnimatePresence mode="wait">
                   {!activeSection || activeSection === "clear" ? (
@@ -2477,37 +2000,58 @@ export function MarioPortfolio() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -30 }}
                       transition={{ duration: 0.2 }}
-                      className="flex flex-col justify-between items-center lg:items-start min-h-[420px] py-4 w-full relative"
+                      className="flex flex-col justify-center items-center lg:items-start min-h-[420px] py-4 w-full"
                     >
                       {/* Welcome Headers */}
-                      <div className="flex-1 flex flex-col justify-center items-center lg:items-start text-center lg:text-left w-full">
+                      <div className="flex flex-col items-center lg:items-start text-center lg:text-left w-full [container-type:inline-size]">
                         <div className="text-[9px] text-[#00ffcc] uppercase tracking-widest font-black mb-3 bg-black/40 border border-[#00ffcc]/30 px-3.5 py-1.5 rounded-none backdrop-blur-md">
                           WELCOME TO MY PORTFOLIO 💖
                         </div>
                         
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] font-retro select-none mb-4">
+                        <h2 className="text-[min(10cqw,2rem)] md:text-[min(10cqw,2.75rem)] font-black text-white uppercase tracking-tight leading-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] font-retro select-none mb-4">
                           ADVENTURE<br />TIME!
                         </h2>
 
                         <p className="text-[9px] sm:text-[10px] text-slate-400 tracking-wide leading-relaxed font-retro max-w-sm uppercase mb-6">
-                          {"I'm Fariz, a passionate developer who turns ideas into immersive digital experiences. Explore my journey, projects, and skills."}
+                          {"I'm Fariz, a Computer Science graduate from UiTM. I build web and mobile apps, AI tools and data dashboards."}
                         </p>
-
-                        {/* Slanted red exploration button */}
-                        <motion.button
-                          onClick={startPlatformer}
-                          whileHover={{ scale: 1.05, skewX: -12 }}
-                          whileTap={{ scale: 0.95 }}
-                          className="px-6 py-4 bg-gradient-to-r from-[#ef4444] to-[#991b1b] border-2 border-red-500/30 text-white font-retro text-[10px] tracking-widest font-black uppercase flex items-center gap-2.5 skew-x-[-12deg] shadow-[0_0_15px_rgba(239,68,68,0.3)] cursor-pointer"
-                        >
-                          <span className="skew-x-[12deg] flex items-center gap-2">
-                            START EXPLORING <ChevronRight className="size-3.5 stroke-[3px]" />
-                          </span>
-                        </motion.button>
                       </div>
 
-                      {/* Current Location Box */}
-                      <div className="relative w-full max-w-sm mt-10 z-10">
+                      <div className="w-full max-w-lg [container-type:inline-size]">
+                        <div className="flex items-start gap-3 sm:gap-4">
+                          <motion.button
+                            onClick={startPlatformer}
+                            whileHover={{ scale: 1.05, skewX: -12 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="shrink-0 whitespace-nowrap px-[clamp(0.5rem,10cqw-1rem,1.5rem)] h-[51px] bg-gradient-to-r from-[#ef4444] to-[#991b1b] border-2 border-red-500/30 text-white font-retro text-[clamp(7px,2.6cqw,10px)] tracking-widest font-black uppercase flex items-center skew-x-[-12deg] shadow-[0_0_15px_rgba(239,68,68,0.3)] cursor-pointer"
+                          >
+                            <span className="skew-x-[12deg] flex items-center gap-2">
+                              START EXPLORING <ChevronRight className="size-3.5 stroke-[3px]" />
+                            </span>
+                          </motion.button>
+
+                          {/* The fingertip is 7.5% from the left and 20% from the top of the PNG. */}
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1, y: [0, -4, 0] }}
+                            transition={{
+                              opacity: { duration: 0.3 },
+                              scale: { type: "spring" },
+                              y: { repeat: Infinity, duration: 2.2, ease: "easeInOut" }
+                            }}
+                            className="pointer-events-none relative mt-8 aspect-[8/3] flex-1 origin-top-left overflow-x-clip select-none"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src="/amirulfarizavatar.png"
+                              alt="Amirul Fariz Avatar pointing"
+                              className="absolute left-0 top-0 w-[132%] max-w-none -translate-x-[7.5%] -translate-y-[20%]"
+                              style={{ imageRendering: "pixelated" }}
+                            />
+                          </motion.div>
+                        </div>
+
+                        {/* The location card frames the bottom of the avatar. */}
                         <div 
                           className="w-full p-4 bg-[#0c0d10] border-2 border-black rounded-none text-left relative z-10" 
                           style={{ outline: "1px solid #00ffcc", boxShadow: "0 0 12px rgba(0,255,204,0.15)" }}
@@ -2516,43 +2060,14 @@ export function MarioPortfolio() {
                             CURRENT LOCATION
                           </div>
                           <div className="text-[11px] font-retro text-white font-black tracking-wide uppercase mb-2">
-                            PIXEL CITY, CREATIVE DISTRICT
+                            {profile.location}
                           </div>
                           <div className="text-[7.5px] text-slate-400 font-retro tracking-wider uppercase font-bold flex gap-4">
-                            <span>• DAY 01</span>
-                            <span>• 08:30 PM</span>
-                            <span>• CLEAR</span>
+                            <span>Malay · Native</span>
+                            <span>English · Proficient</span>
                           </div>
                         </div>
                       </div>
-
-                      {/* Pointing Avatar Character positioned relative to parent welcome panel */}
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.8, y: 30 }}
-                        animate={{ 
-                          opacity: 1, 
-                          scale: 1, 
-                          y: [0, -4, 0]
-                        }}
-                        transition={{ 
-                          opacity: { duration: 0.3 },
-                          scale: { type: "spring" },
-                          y: {
-                            repeat: Infinity,
-                            duration: 2.2,
-                            ease: "easeInOut"
-                          }
-                        }}
-                        className="absolute right-[-40px] sm:right-[-90px] bottom-[-20px] sm:bottom-[-40px] w-[17rem] h-[11.3rem] sm:w-[26rem] sm:h-[17.3rem] pointer-events-none select-none z-0 overflow-visible"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/amirulfarizavatar.png"
-                          alt="Amirul Fariz Avatar pointing"
-                          className="w-full h-full object-contain object-bottom"
-                          style={{ imageRendering: "pixelated" }}
-                        />
-                      </motion.div>
                     </motion.div>
                   ) : (
                     <motion.div 
@@ -2561,29 +2076,29 @@ export function MarioPortfolio() {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.92, y: 30 }}
                       transition={{ type: "spring", stiffness: 180, damping: 15 }}
-                      className="w-full bg-[#0c0d10] border-4 border-black text-white p-6 sm:p-8 rounded-none flex flex-col relative z-10 text-left"
+                      className="w-full min-w-0 bg-[#0c0d10] border-4 border-black text-white p-3 sm:p-6 rounded-none flex flex-col relative z-10 text-left"
                       style={{
                         outline: `2px solid ${activeColor}`,
                         boxShadow: `0 0 25px ${activeColor}50, 8px 8px 0px #000`,
                       }}
                     >
-                      {/* Back Button */}
-                      <motion.button
-                        whileHover={{ scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
-                        onClick={closeSection}
-                        className="absolute top-4 right-4 bg-[#cccccc] border-2 border-black hover:bg-[#b3b3b3] active:translate-y-0.5 text-black px-4 py-2 rounded-none text-[9px] font-black tracking-wider transition-all flex items-center gap-1.5 cursor-pointer font-retro shadow-[3px_3px_0px_#000] hover:shadow-[2px_2px_0px_#000]"
-                        title="Return to Menu"
-                      >
-                        <ArrowLeft className="size-3 stroke-[3px]" />
-                        <span>BACK</span>
-                      </motion.button>
-
-                      <h3 className="text-xs sm:text-sm text-yellow-400 border-b border-black pb-4 mb-6 uppercase tracking-widest font-black pr-28 leading-relaxed font-retro">
-                        {getSectionTitle(activeSection)}
-                      </h3>
-
-                      <div className="text-xs max-h-[60vh] overflow-y-auto pr-2.5 retro-scrollbar">
+                      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                        <h3 className="text-[10px] sm:text-sm text-yellow-400 uppercase tracking-wider font-black leading-relaxed font-retro">
+                          {getSectionTitle(activeSection)}
+                        </h3>
+                        <motion.button
+                          whileHover={{ scale: 1.03 }}
+                          whileTap={{ scale: 0.97 }}
+                          onClick={closeSection}
+                          className="bg-[#cccccc] border-2 border-black hover:bg-white text-black px-3 py-2 text-[9px] font-black tracking-wider flex items-center gap-1.5 cursor-pointer font-retro shadow-[3px_3px_0px_#000]"
+                          title="Return to Menu"
+                        >
+                          <ArrowLeft className="size-3 stroke-[3px]" />
+                          <span>BACK</span>
+                        </motion.button>
+                      </div>
+                      <div tabIndex={0} role="region" aria-label={getSectionTitle(activeSection)}
+                        className="text-xs max-h-[65dvh] overflow-y-auto pr-1 sm:pr-3 retro-scrollbar max-sm:[scrollbar-width:thin]">
                         {getSectionContent(activeSection)}
                       </div>
                     </motion.div>
@@ -2596,13 +2111,14 @@ export function MarioPortfolio() {
         </div>
 
         {/* Floating Social Pill Capsule (Bottom Right) */}
-        {phase === "dashboard" && (
+        {phase === "dashboard" && !activeSection && (
           <div 
-            className="absolute bottom-6 right-20 bg-[#0c0d10] border-2 border-black rounded-full py-3 px-6 flex items-center gap-5 z-20 shadow-[0_0_15px_rgba(0,0,0,0.6)] select-none hover:scale-105 active:scale-95 transition-transform duration-200"
+            className="self-center ml-14 mb-5 lg:absolute lg:bottom-6 lg:right-20 lg:m-0 bg-[#0c0d10] border-2 border-black rounded-full py-3 px-6 flex items-center gap-5 z-20 shadow-[0_0_15px_rgba(0,0,0,0.6)] select-none hover:scale-105 active:scale-95 transition-transform duration-200"
             style={{ outline: "1px solid rgba(255,255,255,0.1)" }}
           >
             <a 
-              href="https://github.com/ProfFariz" 
+              href={profile.github}
+              aria-label="GitHub profile"
               target="_blank" 
               rel="noopener noreferrer" 
               onClick={() => synth.playClick()}
@@ -2611,7 +2127,8 @@ export function MarioPortfolio() {
               <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="fill-none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
             </a>
             <a 
-              href="https://linkedin.com" 
+              href={profile.linkedin}
+              aria-label="LinkedIn profile"
               target="_blank" 
               rel="noopener noreferrer" 
               onClick={() => synth.playClick()}
@@ -2620,13 +2137,12 @@ export function MarioPortfolio() {
               <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="fill-none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
             </a>
             <a 
-              href="https://twitter.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+              href={"mailto:" + profile.email}
+              aria-label="Email Amirul Fariz"
               onClick={() => synth.playClick()}
               className="text-slate-400 hover:text-white transition-colors cursor-pointer"
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="fill-none"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+              <Mail size={20} />
             </a>
           </div>
         )}
